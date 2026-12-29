@@ -1,8 +1,8 @@
 package org.callapp.regularenglish.ui.screens
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
@@ -37,19 +37,16 @@ fun InitialContentLoading(syncRepository: ContentSyncRepository, onContentReady:
         Box(Modifier.fillMaxSize().padding(padding).padding(horizontal = 28.dp), contentAlignment = Alignment.Center) {
             WhiteCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 30.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("🌱", fontSize = 42.sp)
+                    Box(Modifier.size(84.dp).background(PastelLavender, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) { Text("🌱", fontSize = 42.sp) }
                     Text("Preparing your learning journey", color = Ink, fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 14.dp))
                     Text(if (failed) "We couldn't prepare your lessons. Check your connection and try again." else "Your lessons are being downloaded and saved for offline learning.", color = MutedInk, textAlign = TextAlign.Center, fontSize = 14.sp, lineHeight = 21.sp, modifier = Modifier.padding(top = 9.dp))
                     if (failed) {
                         Text("Unable to download lessons", color = Error, fontWeight = FontWeight.Bold, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 24.dp))
-                        progress.errorMessage?.let { error ->
-                            Text(error, color = MutedInk, fontSize = 12.sp, textAlign = TextAlign.Center, lineHeight = 17.sp, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
-                        }
-                        Button(onClick = { attempt++ }, modifier = Modifier.fillMaxWidth().padding(top = 18.dp).height(52.dp), shape = ControlShape, colors = ButtonDefaults.buttonColors(containerColor = Primary, contentColor = SurfaceWhite)) {
+                        Button(onClick = { attempt++ }, modifier = Modifier.fillMaxWidth().padding(top = 18.dp).height(52.dp), shape = PillShape, colors = ButtonDefaults.buttonColors(containerColor = Primary, contentColor = SurfaceWhite)) {
                             Text("TRY AGAIN", fontWeight = FontWeight.ExtraBold)
                         }
                     } else {
-                        LinearProgressIndicator(progress = { animatedProgress }, modifier = Modifier.fillMaxWidth().padding(top = 24.dp).height(8.dp), color = Emerald, trackColor = SurfaceContainer)
+                        Box(Modifier.fillMaxWidth().padding(top = 24.dp)) { StitchProgress(animatedProgress, track = PastelLavender) }
                         Text(progress.message, color = Primary, fontWeight = FontWeight.Bold, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 14.dp))
                         if (progress.isRunning) Text("${progress.completed}/${progress.total}", color = MutedInk, fontSize = 12.sp, modifier = Modifier.padding(top = 5.dp))
                     }

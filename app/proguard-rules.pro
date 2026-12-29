@@ -27,16 +27,16 @@
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
 
-# Gson parses the API DTOs by FIELD NAME (the ADV DTOs have no
-# @SerializedName at all), so DTO classes and their members must never be
-# renamed or removed. Without this the first sync returns empty/broken
-# data on release builds only.
+# Gson parses the API DTOs by FIELD NAME (most fields have no
+# @SerializedName), so DTO classes and their members must never be
+# renamed or removed. This app has TWO API surfaces (FPMI + ADV).
 -keep class org.callapp.regularenglish.data.remote.** { *; }
 -keepattributes Signature
 -keepattributes *Annotation*
 -keepattributes InnerClasses,EnclosingMethod
 
-# Room looks up the generated database implementation by name at runtime.
+# Room looks up the generated database implementations by name at runtime
+# (this app has two Room databases: FPMI + ADV).
 -keep class org.callapp.regularenglish.data.local.**_Impl { *; }
 
 # WorkManager (pulled in transitively by the ads SDK) has Room instantiate
@@ -48,3 +48,8 @@
 # Safety net: any library Room database implementation is also created
 # by name, so keep every *_Impl class name and its constructor.
 -keep class **_Impl { <init>(); }
+
+# Home-screen widget receiver is instantiated by the launcher via the
+# manifest class name; Glance consumer rules cover the library, this keeps
+# our receiver + widget class names stable in release builds.
+-keep class org.callapp.regularenglish.widget.** { *; }

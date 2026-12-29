@@ -28,4 +28,31 @@ class LearningAnalyticsRepository @Inject constructor(private val days: StudyDay
     suspend fun recordStudy(minutes: Int, xp: Int) = withContext(Dispatchers.IO) { val key = LocalDate.now().toString(); val old = days.get(key); days.upsert(StudyDayEntity(key, (old?.activeMinutes ?: 0) + minutes, (old?.xpEarned ?: 0) + xp)) }
     suspend fun setDailyGoal(minutes: Int) = withContext(Dispatchers.IO) { settings.upsert(LearningSettingsEntity(dailyGoalMinutes = minutes)) }
     suspend fun ratePhrase(id: Long, mastered: Boolean) = withContext(Dispatchers.IO) { phrases.upsert(PhraseProgressEntity(id, if (mastered) "MASTERED" else "REVIEW", System.currentTimeMillis())) }
+
+    /** One reviewed card (deck flashcards/quiz): +1 active minute, +2 XP. ADV study_day has no mission columns, so no mission bonus here. */
+    suspend fun recordReview() = withContext(Dispatchers.IO) {
+        val key = LocalDate.now().toString(); val old = days.get(key)
+        days.upsert(StudyDayEntity(key, (old?.activeMinutes ?: 0) + 1, (old?.xpEarned ?: 0) + REVIEW_XP))
+    }
+
+    /** One scored Speaking Practice phrase: +1 active minute, +5 XP on success (>=80%), +2 XP for an attempt. Phrases under 80% are queued via [markMissed] by the caller. */
+    suspend fun recordSpeaking(success: Boolean) = withContext(Dispatchers.IO) {
+        val key = LocalDate.now().toString(); val old = days.get(key)
+        val xp = if (success) SPEAKING_SUCCESS_XP else SPEAKING_ATTEMPT_XP
+        days.upsert(StudyDayEntity(key, (old?.activeMinutes ?: 0) + 1, (old?.xpEarned ?: 0) + xp))
+    }
+
+    /** Wrong answers enter the review queue. Non-positive ids (deck cards) are skipped. */
+    suspend fun markMissed(ids: Collection<Long>) = withContext(Dispatchers.IO) {
+        val now = System.currentTimeMillis()
+        ids.filter { it > 0L }.distinct().forEach { id ->
+            phrases.upsert(PhraseProgressEntity(id, "REVIEW", now))
+        }
+    }
+
+    companion object {
+        const val REVIEW_XP = 2
+        const val SPEAKING_SUCCESS_XP = 5
+        const val SPEAKING_ATTEMPT_XP = 2
+    }
 }

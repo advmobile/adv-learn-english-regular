@@ -17,8 +17,8 @@ android {
         applicationId = "org.callapp.regularenglish"
         minSdk = 26
         targetSdk = 36
-        versionCode = 24
-        versionName = "2.4"
+        versionCode = 63
+        versionName = "6.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -71,6 +71,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.google.mobile.ads)
     implementation(libs.google.ump)
+    implementation(libs.androidx.glance.appwidget)
     ksp(libs.androidx.room.compiler)
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
