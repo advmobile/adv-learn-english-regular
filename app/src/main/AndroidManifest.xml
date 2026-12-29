@@ -7,7 +7,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:name="org.callapp.regularenglish.RegularEnglishApplication"
+        android:name=".RegularEnglishApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -20,7 +20,8 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-8121488356897707~3748664877" />
         <activity
-            android:name="org.callapp.regularenglish.MainActivity"
+            android:name=".MainActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.LearnEnglishRegular">
@@ -31,8 +32,24 @@
             </intent-filter>
         </activity>
         <receiver
-            android:name="org.callapp.regularenglish.reminder.LearningReminderReceiver"
+            android:name=".reminder.LearningReminderReceiver"
             android:exported="false" />
+            <receiver
+            android:name=".widget.DailyPhraseWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/daily_phrase_widget_info" />
+        </receiver>
     </application>
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
 
 </manifest>

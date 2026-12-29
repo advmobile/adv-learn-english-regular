@@ -3,6 +3,8 @@ package org.callapp.regularenglish.data.local.entity
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import androidx.room.ForeignKey
+import androidx.room.Index
 
 @Entity(tableName = "content_sync_state", primaryKeys = ["app_id", "content_language"])
 data class ContentSyncStateEntity(
@@ -24,3 +26,6 @@ data class ContentSyncStateEntity(
 @Entity(tableName = "learning_settings") data class LearningSettingsEntity(@PrimaryKey val id: Int = 1, @ColumnInfo(name = "daily_goal_minutes") val dailyGoalMinutes: Int = 10)
 @Entity(tableName = "reminder_settings") data class ReminderSettingsEntity(@PrimaryKey val id: Int = 1, val enabled: Boolean = true, val hour: Int = 20, val minute: Int = 0)
 @Entity(tableName = "language_settings") data class LanguageSettingsEntity(@PrimaryKey val id: Int = 1, val language: String = "vi")
+
+@Entity(tableName="user_deck") data class UserDeckEntity(@PrimaryKey(autoGenerate=true) val id:Long=0,val name:String,@ColumnInfo(name="created_at") val createdAt:Long)
+@Entity(tableName="user_card",foreignKeys=[ForeignKey(entity=UserDeckEntity::class,parentColumns=["id"],childColumns=["deck_id"],onDelete=ForeignKey.CASCADE)],indices=[Index(value=["deck_id"])]) data class UserCardEntity(@PrimaryKey(autoGenerate=true) val id:Long=0,@ColumnInfo(name="deck_id") val deckId:Long,val english:String,val meaning:String,val phonetic:String?=null,val source:String="manual",val mastery:Int=0,@ColumnInfo(name="created_at") val createdAt:Long)

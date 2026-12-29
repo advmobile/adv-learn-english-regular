@@ -30,13 +30,14 @@ import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-    companion object { const val EXTRA_NOTIFICATION_LESSON_ID = "notification_lesson_id" }
+    companion object { const val EXTRA_NOTIFICATION_LESSON_ID = "notification_lesson_id"; const val EXTRA_WIDGET_TARGET = "widget_target"; const val EXTRA_WIDGET_PHRASE_ID = "widget_phrase_id"; const val EXTRA_WIDGET_SPEAK = "widget_speak" }
     @Inject lateinit var contentSyncRepository: ContentSyncRepository
     @Inject lateinit var contentRepository: ContentRepository
     @Inject lateinit var learningProgressRepository: LearningProgressRepository
     @Inject lateinit var learningAnalyticsRepository: LearningAnalyticsRepository
     @Inject lateinit var reminderSettingsRepository: ReminderSettingsRepository
     @Inject lateinit var languageSettingsRepository: LanguageSettingsRepository
+    @Inject lateinit var userContentRepository: org.callapp.regularenglish.data.repository.UserContentRepository
     private var splashFinished by mutableStateOf(false)
     private var notificationLessonId by mutableStateOf<String?>(null)
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -52,7 +53,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             LearnEnglishRegularTheme {
                 if (!splashFinished) SplashScreen { splashFinished = true }
-                else RegularEnglishNavGraph(contentRepository, contentSyncRepository, learningProgressRepository, learningAnalyticsRepository, reminderSettingsRepository, languageSettingsRepository, notificationLessonId)
+                else RegularEnglishNavGraph(userContentRepository, contentRepository, contentSyncRepository, learningProgressRepository, learningAnalyticsRepository, reminderSettingsRepository, languageSettingsRepository, notificationLessonId)
             }
         }
     }
