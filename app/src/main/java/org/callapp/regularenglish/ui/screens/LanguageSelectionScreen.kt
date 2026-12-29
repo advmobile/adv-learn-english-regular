@@ -35,31 +35,31 @@ fun LanguageSelectionScreen(onSelect: (String) -> Unit) {
     var selected by remember { mutableStateOf(languages.first()) }
     AppPage(showBanner = false) { padding -> Box(Modifier.fillMaxSize().padding(padding).padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
         WhiteCard(Modifier.fillMaxWidth().widthIn(max = 420.dp)) { Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.size(72.dp).clip(ControlShape).background(Emerald.copy(alpha = .16f)), contentAlignment = Alignment.Center) { Text("A", color = Primary, fontWeight = FontWeight.ExtraBold, fontSize = 32.sp) }
+            Box(Modifier.size(72.dp).clip(androidx.compose.foundation.shape.CircleShape).background(PastelLavender), contentAlignment = Alignment.Center) { Text("A", color = Primary, fontWeight = FontWeight.ExtraBold, fontSize = 32.sp) }
             Text("Choose your native language", color = Ink, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 18.dp))
             Text("Lesson translations will use this language.", color = MutedInk, fontSize = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
             Spacer(Modifier.height(22.dp))
-            languages.chunked(3).forEach { row ->
+            languages.chunked(3).forEachIndexed { rowIndex, row ->
                 Row(Modifier.fillMaxWidth().padding(bottom = 9.dp), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                    row.forEach { language ->
+                    row.forEachIndexed { colIndex, language ->
                         val active = language == selected
                         // A plain Box deliberately avoids Material Surface's pressed-state layer.
                         Box(
                             Modifier.weight(1f).height(92.dp)
-                                .clip(ControlShape)
-                                .background(if (active) Emerald.copy(alpha = .17f) else Mint)
-                                .border(1.dp, if (active) Emerald.copy(alpha = .72f) else Emerald.copy(alpha = .24f), ControlShape)
+                                .clip(AppCardShape)
+                                .background(if (active) PastelLavender else Pastels[(rowIndex * 3 + colIndex) % Pastels.size])
+                                .border(if (active) 2.dp else 1.dp, if (active) Primary else Emerald.copy(alpha = .14f), AppCardShape)
                                 .roundClick { selected = language },
                             contentAlignment = Alignment.Center
                         ) { Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                             Text(language.flag, fontSize = 24.sp)
                             Text(language.country, color = Ink, fontSize = 11.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
-                            Text(language.nativeName, color = if (active) TealDark else MutedInk, fontSize = 10.sp, textAlign = TextAlign.Center, maxLines = 1)
+                            Text(language.nativeName, color = if (active) Primary else MutedInk, fontSize = 10.sp, textAlign = TextAlign.Center, maxLines = 1)
                         } }
                     }
                 }
             }
-            Button(onClick = { onSelect(selected.code) }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(54.dp), shape = ControlShape, colors = ButtonDefaults.buttonColors(containerColor = Primary, contentColor = SurfaceWhite)) { Text("NEXT  →", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp) }
+            Button(onClick = { onSelect(selected.code) }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(54.dp), shape = PillShape, colors = ButtonDefaults.buttonColors(containerColor = Primary, contentColor = SurfaceWhite)) { Text("NEXT  →", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp) }
         } }
     } }
 }

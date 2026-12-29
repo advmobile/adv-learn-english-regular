@@ -9,13 +9,13 @@ import org.callapp.regularenglish.config.AppBrandPalette
 
 private val DarkColorScheme = darkColorScheme(
     primary = AppBrandPalette.accent, secondary = AppBrandPalette.secondary,
-    background = AppBrandPalette.accentDeep, surface = AppBrandPalette.primary,
+    background = AppBrandPalette.accentDeep, surface = AppBrandPalette.accentDark,
     onBackground = AppBrandPalette.softAccent, onSurface = AppBrandPalette.softAccent
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = AppBrandPalette.primary, onPrimary = Color.White,
-    primaryContainer = AppBrandPalette.accent, onPrimaryContainer = AppBrandPalette.accentDeep,
+    primaryContainer = AppBrandPalette.pastelLavender, onPrimaryContainer = AppBrandPalette.accentDeep,
     secondary = AppBrandPalette.secondaryText, secondaryContainer = AppBrandPalette.secondarySoft,
     background = AppBrandPalette.background, surface = AppBrandPalette.surface,
     surfaceVariant = AppBrandPalette.surfaceContainer, onBackground = AppBrandPalette.onBackground,
